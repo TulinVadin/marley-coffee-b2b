@@ -1157,6 +1157,47 @@ dialog.sheet.promo-dlg .sheet-inner { padding: 0; }
 .dash .suggest h2 { font-size: 21px; line-height: 1.2; }
 .dash .suggest .lines { font-size: 13.5px; color: rgba(255,255,255,.7); }
 
+/* ---- Portal diferenciado por rubro (v5.4) ---- */
+[data-rubro="panaderia"] { --rb: #FFD100; --rb-ink: #1A1A1A; --rb-sub: rgba(26,26,26,.78); --rb-chip: #1A1A1A; --rb-chip-ink: #FFD100; }
+[data-rubro="horeca"] { --rb: #1A1A1A; --rb-ink: #FFFFFF; --rb-sub: rgba(255,255,255,.82); --rb-chip: #FFD100; --rb-chip-ink: #1A1A1A; }
+[data-rubro="ocs"] { --rb: #54301A; --rb-ink: #FFFFFF; --rb-sub: rgba(255,255,255,.85); --rb-chip: #FFD100; --rb-chip-ink: #1A1A1A; }
+[data-rubro="conveniencia"] { --rb: #236327; --rb-ink: #FFFFFF; --rb-sub: rgba(255,255,255,.88); --rb-chip: #FFD100; --rb-chip-ink: #1A1A1A; }
+.rubro { border: 1px solid rgba(255,255,255,.14); background: var(--rb); color: var(--rb-ink); border-radius: var(--r-lg); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 14px; align-items: center; }
+.rubro-tag { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 8px; background: var(--rb-chip); color: var(--rb-chip-ink); font-size: 13.5px; font-weight: 700; padding: 6px 14px 6px 10px; border-radius: 999px; }
+.rubro-tag .icon { width: 20px; height: 20px; }
+.rubro h2 { font-size: 25px; line-height: 1.12; margin: 0 0 6px; letter-spacing: -.02em; }
+.rubro p { color: var(--rb-sub); font-size: 14.5px; }
+.rubro .btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.rubro .btn-gold { background: var(--rb-chip); color: var(--rb-chip-ink); }
+.rubro .btn-gold:hover:not(:disabled) { background: var(--rb-chip); filter: brightness(1.12); }
+.rubro :focus-visible { outline-color: var(--rb-ink); }
+.rubro-pic { aspect-ratio: 1 / 1; border-radius: var(--r); overflow: hidden; background: #E9E8E6; }
+.rubro-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.peers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.peer { border: 1px solid var(--line); border-radius: var(--r); padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.peer .prod-art { aspect-ratio: 16 / 10; margin: 0; }
+.peer .prod-art svg { width: auto; height: 88%; }
+.peer-pct { font-size: 12.5px; color: var(--ink-2); line-height: 1.25; }
+.peer-pct b { font-size: 21px; color: var(--ink); letter-spacing: -.02em; margin-right: 6px; }
+.peer h4 { font-size: 14.5px; line-height: 1.25; }
+.peer .why { font-size: 12.5px; color: var(--ink-3); line-height: 1.35; flex: 1; }
+.peer .btn { white-space: normal; line-height: 1.2; }
+.card-head:has(#peer-title) { flex-wrap: nowrap; }
+.card-head:has(#peer-title) .btn-link { white-space: nowrap; flex-shrink: 0; }
+.peers-note { margin-top: 10px; }
+.avatar.rub { background: var(--rb); color: var(--rb-ink); }
+.avatar.rub .icon { width: 22px; height: 22px; }
+.proto-opt .ico.rub { background: var(--rb); color: var(--rb-ink); }
+.side-user .avatar.rub { box-shadow: 0 0 0 2px rgba(255,255,255,.3); }
+@media (min-width: 700px) {
+  .rubro { grid-template-columns: minmax(0, 1fr) 190px; padding: 24px; column-gap: 24px; }
+  .rubro-pic { grid-row: 1 / span 3; grid-column: 2; }
+  .rubro-tag { grid-column: 1; }
+  .rubro .btns { grid-column: 1; }
+  .rubro h2 { font-size: 34px; }
+  .peers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+}
+
 /* ---- Tarjetas con color por tema (marketing, administrador y cliente) ---- */
 #view .card[data-tone] { border-top: 4px solid var(--tone); }
 #view .card[data-tone] > .card-head h3 { display: inline-flex; align-items: center; gap: 8px; }
@@ -1442,6 +1483,8 @@ dialog.sheet.promo-dlg .sheet-inner { padding: 0; }
     <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-bread" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10a4 4 0 0 1 2 7.5V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-5.500A4 4 0 0 1 7 6z"/><path d="M9.500 10.500v3M14.500 10.500v3"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M2.500 21h13M7 7h4v4H7z"/><path d="M14 12h2a2 2 0 0 1 2 2v3a1.500 1.500 0 0 0 3 0V9l-3-3"/></symbol>
     <symbol id="i-cup" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28z"/><path d="M34 21h3a5 5 0 0 1 0 10h-3"/><path d="M16 6c-2 3 2 5 0 8M23 6c-2 3 2 5 0 8"/></symbol>
     <symbol id="i-bean" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><ellipse cx="24" cy="24" rx="12" ry="17" transform="rotate(35 24 24)"/><path d="M17 36c8-6 6-18 14-24"/></symbol>
     <symbol id="i-can" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20l2 4v26l-2 4H14l-2-4V12z"/><path d="M12 14h24M12 36h24"/><path d="M20 22h8M20 27h8"/></symbol>
@@ -2179,6 +2222,19 @@ const FAQ_MKT = [
 ];
 
 /* ---------- 3. CATÁLOGO (precios netos CLP, demo) ---------- */
+/* Portal diferenciado por rubro (v5.4): portada y recomendaciones del Inicio.
+   recs = [producto, % de negocios del rubro que lo compra (dato de ejemplo), motivo]. En producción sale del historial de compras B2B. */
+const RUBRO = {
+  ocs: { icon: 'building', tag: 'Portal para oficinas', short: 'oficinas', title: 'Que a tu equipo nunca le falte café', machine: 'klyo',
+    recs: [['ol-cap', 88, 'El café de todos los días'], ['descal', 63, 'Cuida tu máquina cada mes'], ['lu-cap', 57, 'Otro sabor para la tarde'], ['rtd-zero', 44, 'Café frío para reuniones']] },
+  horeca: { icon: 'cup', tag: 'Portal para cafeterías y restaurantes', short: 'cafeterías', title: 'Tu barra, siempre lista', machine: 'espresso',
+    recs: [['su-g1', 84, 'Espresso intenso para tu carta'], ['filtro', 61, 'Protege tu máquina y el sabor'], ['bs-g1', 52, 'Un grano orgánico para destacar'], ['jarra', 47, 'Para lattes y cappuccinos']] },
+  panaderia: { icon: 'bread', tag: 'Portal para panaderías', short: 'panaderías', title: 'Café para acompañar tu pan', machine: 'perla',
+    recs: [['ol-m1', 86, 'El café de tu mostrador'], ['ol-g250', 62, 'Bolsas para vender junto al pan'], ['rtd-latte', 48, 'Café frío para llevar'], ['pizarra', 41, 'Anuncia tu combo del día']] },
+  conveniencia: { icon: 'pump', tag: 'Portal para estaciones y tiendas', short: 'estaciones y tiendas', title: 'Café al paso en todos tus locales', machine: 'totem',
+    recs: [['rtd-latte', 82, 'El más vendido en tiendas'], ['rtd-mocha', 66, 'Suma ventas en verano'], ['choco', 58, 'Chocolate para tu tótem'], ['display', 49, 'Vende más junto a la caja']] },
+};
+
 const CATEGORIES = [
   { id: 'grano', label: 'Café en grano', icon: 'bean' },
   { id: 'molido', label: 'Café molido', icon: 'bean' },
@@ -3130,7 +3186,7 @@ function renderLogin() {
   $('#l-err').textContent = '';
   const list = Object.values(ACCOUNTS).map((a) => `
     <button class="demo-acc" data-action="demo-cred" data-user="${esc(a.rut)}" data-pass="${esc(a.pass || DEMO_PASS)}">
-      <span class="avatar">${esc(a.initials)}</span>
+      <span class="avatar rub" data-rubro="${a.seg}">${icon(RUBRO[a.seg].icon)}</span>
       <span><strong>${esc(a.name)}</strong><span>${esc(SEGMENTS[a.seg].name)} · Usuario ${esc(a.rut)}</span></span>
     </button>`).join('');
   $('#demo-accounts').innerHTML = list + `
@@ -3211,6 +3267,7 @@ function renderShell(role, view) {
     </button>`;
   }).join('') + (a && repoLocked(a) ? '<span id="lock-tip" class="sr-only">Inactiva hasta tu primer pedido</span>' : '');
   $('#side-nav').setAttribute('aria-label', role === 'client' ? 'Módulos del portal' : role === 'mkt' ? 'Módulos de marketing' : 'Módulos de administración');
+  { const av = $('#side-avatar'); av.classList.toggle('rub', !!a); if (a) av.dataset.rubro = a.seg; else delete av.dataset.rubro; }
   if (a) {
     $('#side-avatar').textContent = a.initials; $('#side-name').textContent = a.name; $('#side-role').textContent = `${SEGMENTS[a.seg].name} · ${a.place}`;
     $('#side-sub').textContent = 'Portal B2B';
@@ -3267,6 +3324,32 @@ function nextSuggested(a) {
   return { next, overdue: daysBetween(next, TODAY_ISO) };
 }
 
+/* Portada del rubro y «Lo que compran otros negocios como el tuyo» */
+function rubroHero(a, text, btns) {
+  const b = RUBRO[a.seg];
+  return `<section class="rubro span2" data-rubro="${a.seg}" aria-labelledby="sug-title">
+      <span class="rubro-tag">${icon(b.icon)}${esc(b.tag)}</span>
+      <div><h2 id="sug-title">${esc(b.title)}</h2>
+        <p>${text}</p></div>
+      <div class="rubro-pic"><img src="${MACHINE_IMG[b.machine]}" alt="Máquina ${esc(MACHINE[b.machine].name)}, recomendada para ${esc(b.short)}"></div>
+      <div class="btns">${btns}</div>
+    </section>`;
+}
+function peerRecs(a) {
+  return `<section class="card span2" aria-labelledby="peer-title">
+      <div class="card-head"><h3 id="peer-title">Lo que compran ${esc(SEGMENTS[a.seg].peers)}</h3><button type="button" class="btn-link" data-action="rubro-cat">Ver todo</button></div>
+      <div class="peers-grid">${RUBRO[a.seg].recs.map(([id, pct, why]) => {
+        const p = PROD[id], q = a.cart[id];
+        return `<article class="peer"><div class="prod-art cat-${p.cat}">${prodArt(p)}</div>
+          <p class="peer-pct"><b class="num">${pct}%</b>lo compra</p>
+          <h4>${esc(p.name)}</h4><p class="why">${esc(why)}</p>
+          ${a.base[id] ? '<span class="badge ok plain" style="align-self:start">Ya lo compras</span>' : ''}
+          <button class="btn btn-sm btn-block ${q ? 'btn-ghost' : 'btn-primary'}" data-action="rubro-add" data-id="${id}" aria-label="Agregar ${esc(p.name)} al pedido">${q ? `En tu pedido (${q})` : `Agregar · ${fmt(p.price)}`}</button></article>`;
+      }).join('')}</div>
+      <p class="small muted peers-note">Según compras de clientes B2B de tu rubro. Datos de ejemplo.</p>
+    </section>`;
+}
+
 /* ---------- Inicio / Dashboard ---------- */
 function renderInicio() {
   const a = acc();
@@ -3285,7 +3368,7 @@ function renderInicio() {
       [a.cases.length > 0, 'Solicita la instalación de tu máquina o un nuevo punto', 'onboarding', ''],
       [false, 'Haz tu primer pedido desde el catálogo', 'nav', 'data-to="#/portal/catalogo"'],
     ];
-    hero = `${validationBanner(a)}
+    hero = `${validationBanner(a)}${rubroHero(a, `Ya elegimos lo que más piden ${SEGMENTS[a.seg].peers}.`, `<button class="btn btn-gold" data-action="rubro-cat">Hacer mi primer pedido</button>`)}${peerRecs(a)}
     <section class="card locked-card span2" aria-labelledby="lock-title">
       <span class="lock-ico">${icon('lock')}</span>
       <div><h3 id="lock-title">Reposición inmediata inactiva</h3>
@@ -3303,16 +3386,10 @@ function renderInicio() {
     </section>`;
   } else {
     const overdue = sug && sug.overdue > 0;
-    hero = `<section class="suggest span2" aria-labelledby="sug-title">
-      <div>
-        <h2 id="sug-title">${overdue ? '¿Tu stock de café se está agotando?' : `Reposición sugerida para el ${fShort(sug.next)}`}</h2>
-        <p>${overdue ? `Tu pedido habitual se pasó por ${sug.overdue} ${sug.overdue === 1 ? 'día' : 'días'}. Repón en pocos clics: tu último pedido está listo.` : `Tu cadencia habitual es cada ${a.cadence} días. Repite tu pedido y ajústalo antes de confirmar.`}</p>
-        <p class="lines" style="margin-top:8px">${Object.entries(lines).slice(0, 4).map(([id, q]) => `${q} × ${esc(PROD[id].name)}`).join(' · ')}${Object.keys(lines).length > 4 ? ` y ${Object.keys(lines).length - 4} más` : ''}</p>
-      </div>
-      <div class="btns">
-        <button class="btn btn-gold" data-action="repeat">Repetir pedido · ${fmt(r.net)}</button>
-      </div>
-    </section>`;
+    hero = rubroHero(a, overdue
+      ? `Tu pedido habitual se pasó por ${sug.overdue} ${sug.overdue === 1 ? 'día' : 'días'}. Repítelo antes de quedarte sin stock.`
+      : `Tu próximo pedido es el ${fShort(sug.next)}. Repítelo en un clic.`,
+      `<button class="btn btn-gold" data-action="repeat">Repetir pedido · ${fmt(r.net)}</button>`) + peerRecs(a);
   }
 
   const last = a.orders[0];
@@ -3475,7 +3552,7 @@ function renderCatalogo() {
   const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   c.page = Math.min(c.page, pages);
   const slice = list.slice((c.page - 1) * PER_PAGE, c.page * PER_PAGE);
-  const chips = [['rec', 'Para tu negocio'], ['all', 'Todo el catálogo'], ...CATEGORIES.map((k) => [k.id, k.label])];
+  const chips = [['rec', `Para ${RUBRO[a.seg].short}`], ['all', 'Todo el catálogo'], ...CATEGORIES.map((k) => [k.id, k.label])];
 
   view().innerHTML = `
     <div class="cat-tools">
@@ -3503,7 +3580,7 @@ function productCard(p, a) {
   const inCart = a.cart[p.id];
   const rec = p.rec.includes(a.seg);
   return `<article class="product">
-    ${productArt(p, rec ? `<span class="rec" title="Lo compran ${esc(SEGMENTS[a.seg].peers)}">Para tu negocio</span>` : '')}
+    ${productArt(p, rec ? `<span class="rec" title="Lo compran ${esc(SEGMENTS[a.seg].peers)}">Para ${esc(RUBRO[a.seg].short)}</span>` : '')}
     <h3>${esc(p.name)}</h3>
     <span class="sku">SKU ${esc(p.sku)} · ${esc(CAT[p.cat].label)}</span>
     <p>${esc(p.desc)}</p>
@@ -4710,8 +4787,8 @@ document.addEventListener('click', (e) => {
     case 'cookie-save': saveCookies($('#ck-an').checked, $('#ck-mk').checked); break;
     case 'proto-menu': openDialog(`${sheetHead('Vistas del prototipo', 'Entra directo a cada vista sin usuario ni clave')}
       <div class="proto-views">
-        <p class="proto-h">Vista cliente</p>
-        ${Object.values(ACCOUNTS).filter((x) => !x.isNew).map((x) => `<button class="proto-opt" data-action="login" data-id="${x.id}"><span class="ico">${icon('home')}</span><span><strong>${esc(x.name)}</strong><span class="small muted">${esc(SEGMENTS[x.seg].name)}</span></span></button>`).join('')}
+        <p class="proto-h">Vista cliente, según el rubro</p>
+        ${Object.values(ACCOUNTS).filter((x) => !x.isNew).map((x) => `<button class="proto-opt" data-action="login" data-id="${x.id}"><span class="ico rub" data-rubro="${x.seg}">${icon(RUBRO[x.seg].icon)}</span><span><strong>${esc(x.name)}</strong><span class="small muted">${esc(SEGMENTS[x.seg].name)}</span></span></button>`).join('')}
         <p class="proto-h">Equipos de Marley Coffee</p>
         <button class="proto-opt" data-action="login-mkt"><span class="ico mkt">${icon('mega')}</span><span><strong>Vista marketing</strong><span class="small muted">Lead scoring, campañas y cuentas</span></span></button>
         <button class="proto-opt" data-action="login-admin"><span class="ico adm">${icon('chart')}</span><span><strong>Vista administrador</strong><span class="small muted">Jefaturas: metas, operación y reportes</span></span></button>
@@ -4752,6 +4829,13 @@ document.addEventListener('click', (e) => {
     /* Catálogo */
     case 'cat-filter': state.catalog = { filter: d.id, q: '', page: 1 }; renderCatalogo(); break;
     case 'cat-page': state.catalog.page = Number(d.p); renderCatalogo(); $('#view').scrollIntoView({ block: 'start' }); break;
+    case 'rubro-cat': state.catalog = { filter: 'rec', q: '', page: 1 }; go('#/portal/catalogo'); break;
+    case 'rubro-add': {
+      a.cart[d.id] = (a.cart[d.id] || 0) + 1;
+      const ld = LEADS.find((l) => l.accId === a.id); if (ld) ld.sig.productos = true;
+      const y = scrollY; renderInicio(); decorateView(); window.scrollTo(0, y); refreshNavCount(); toast(`${PROD[d.id].name} en tu pedido (${a.cart[d.id]})`);
+      const btn = $(`[data-action="rubro-add"][data-id="${d.id}"]`); if (btn) btn.focus({ preventScroll: true }); break;
+    }
     case 'add': {
       a.cart[d.id] = (a.cart[d.id] || 0) + 1;
       const lead = LEADS.find((l) => l.accId === a.id); if (lead) lead.sig.productos = true;

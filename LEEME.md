@@ -1,4 +1,4 @@
-# Marley Coffee · Landing y Portal B2B (v5)
+# Marley Coffee · Landing y Portal B2B (v5.4)
 
 ## Archivos del sitio (subir juntos a la misma carpeta del servidor)
 - `index.html`: la página completa (HTML, CSS, JS, logo e imágenes del hero ya incluidas).
@@ -38,6 +38,10 @@
 ## Novedades de la v5.3 (17-11-2026)
 - **Cinturón de confianza:** «Han confiado en Marley» muestra OK Market, OXXO y Subway.
 - **Calculadora con lógica inbound:** ya no muestra el costo en pantalla. El título se enfoca en el costo («¿Cuánto le costaría el café a tu oficina al mes?»), los campos parten vacíos (con ejemplos) y el correo es obligatorio. Al enviar aparece «Te enviaremos tu costo estimado mensual a tu correo». Se quitó «Cotizar con este resultado». El mensaje final trae el botón «Calcular de nuevo», que limpia la calculadora para corregir datos o evaluar otro negocio. El lead entra a marketing con el costo calculado (+10 en lead scoring).
+
+## Novedades de la v5.4 (15-12-2026)
+- **Portal diferenciado por rubro:** el Inicio de cada cuenta abre con una portada propia (color, ícono, máquina y frase del rubro) y «Lo que compran otras panaderías / oficinas / cafeterías / estaciones», con cuatro productos y el porcentaje de negocios que los compra. Los porcentajes son datos de ejemplo; en producción saldrían del historial de compras B2B. Se edita en `RUBRO`, en `index.html`.
+- El mismo color e ícono identifica cada rubro en el ingreso y en «Vistas del prototipo». El catálogo dice «Para panaderías», «Para oficinas», etc.
 
 ## Usuarios de prueba
 - Clientes: el RUT de cada cuenta demo (se ven en la pantalla de ingreso).

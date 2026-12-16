@@ -1,6 +1,6 @@
 /* Service worker del Portal B2B Marley Coffee: precarga del shell y estrategia
    "red primero, caché de respaldo" para que el portal abra sin conexión. */
-const CACHE = 'marley-b2b-v5';
+const CACHE = 'marley-b2b-v5-4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
