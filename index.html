@@ -2486,9 +2486,9 @@ const LEADS = [
 ];
 
 /* ---------- 7. MARKETING (vista marketing) ---------- */
-/* Inversión de los últimos 30 días, coherente con el presupuesto anual del informe (8.1 y 8.4) */
-const MKT_SPEND = { 'LinkedIn Ads': 6900000, 'Meta Ads': 300000, 'Google Ads': 8700000, 'Orgánico': 0, 'Chatbot': 0 };
-const MKT_HIST = { 'LinkedIn Ads': [202, 80], 'Meta Ads': [23, 9], 'Google Ads': [157, 62], 'Orgánico': [40, 15], 'Chatbot': [25, 9] }; // [leads, MQL] últimos 30 días, sin los de la demo
+/* Inversión de los últimos 30 días, coherente con el presupuesto anual de la presentación final */
+const MKT_SPEND = { 'LinkedIn Ads': 4300000, 'Meta Ads': 300000, 'Google Ads': 5700000, 'Orgánico': 0, 'Chatbot': 0 };
+const MKT_HIST = { 'LinkedIn Ads': [125, 49], 'Meta Ads': [23, 9], 'Google Ads': [101, 40], 'Orgánico': [40, 15], 'Chatbot': [25, 9] }; // [leads, MQL] últimos 30 días, sin los de la demo
 const AUTOMATIONS = [
   { id: 'a1', name: 'Pedido sugerido por cadencia', trigger: 'Llega la fecha de reposición habitual', channel: 'Push y correo', sent: 1240, open: 58, conv: 31, on: true },
   { id: 'a2', name: 'Reactivación de cuentas', trigger: 'Cuenta supera su cadencia en 7 días', channel: 'Correo y WhatsApp', sent: 186, open: 44, conv: 18, on: true },
@@ -3757,10 +3757,12 @@ function downloadInvoice(n) {
   const a = acc();
   const o = a.orders.find((x) => x.invoice.n === n);
   const r = a.rentals.find((x) => x.n === n);
-  let rows, net, date, status;
+  let rows, net, date, status, disc = '';
   if (o) {
     rows = Object.entries(o.lines).map(([id, q]) => `<tr><td>${esc(PROD[id].sku)}</td><td>${esc(PROD[id].name)}</td><td>${q}</td><td>${fmt(PROD[id].price)}</td><td>${fmt(PROD[id].price * q)}</td></tr>`).join('');
     net = o.net; date = o.date; status = o.invoice.paid ? `Pagada (${o.invoice.method})` : `Por pagar, vence ${fDate(o.invoice.due)}`;
+    const gross = Object.entries(o.lines).reduce((s, [id, q]) => s + PROD[id].price * q, 0);
+    if (gross > net) disc = `Subtotal: ${fmt(gross)}<br>Descuento ${Math.round((1 - net / gross) * 100)}%: -${fmt(gross - net)}<br>`;
   } else if (r) {
     rows = `<tr><td>ARR</td><td>${esc(r.concept)}</td><td>1</td><td>${fmt(r.amount)}</td><td>${fmt(r.amount)}</td></tr>`;
     net = r.amount; date = r.date; status = r.paid ? 'Pagada' : `Por pagar, vence ${fDate(r.due)}`;
@@ -3772,7 +3774,7 @@ function downloadInvoice(n) {
 <h1>Marley Coffee Chile SpA</h1><p>Venta de café e insumos · Santiago</p><hr>
 <p><strong>Señor(es):</strong> ${esc(a.razon)}<br><strong>RUT:</strong> ${esc(a.rut)}<br><strong>Fecha de emisión:</strong> ${fDate(date)}<br><strong>Estado:</strong> ${status}</p>
 <table><thead><tr><th>Código</th><th>Detalle</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>
-<p class="t">Neto: ${fmt(net)}<br>IVA 19%: ${fmt(iva)}<br><strong>Total: ${fmt(net + iva)}</strong></p>
+<p class="t">${disc}Neto: ${fmt(net)}<br>IVA 19%: ${fmt(iva)}<br><strong>Total: ${fmt(net + iva)}</strong></p>
 <p style="font-size:12px;color:#666">Documento de demostración generado por el prototipo del portal B2B. Sin validez tributaria.</p></body></html>`;
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
   const link = document.createElement('a');
@@ -4172,7 +4174,7 @@ function renderMarketing() {
   const paidLeads = paid.reduce((t, r) => t + r.leads, 0);
   const maxL = Math.max(...rows.map((r) => r.leads));
   const bestCpm = paid.reduce((b, r) => (!b || r.cpm < b.cpm ? r : b), null);
-  const visits = 12600;
+  const visits = 8900;
   const funnel = [['Registros', tot.leads], ['Empresas validadas', Math.round(tot.leads * 0.64)], ['Primer pedido', Math.round(tot.leads * 0.39)]];
   view().innerHTML = `
     <div class="kpis">
@@ -4235,14 +4237,16 @@ function openCreditRequest() {
    de 90 días (36 puntos RM y Valparaíso) cerró el 30 sept.
    Las cifras mensuales son de demostración.
    ===================================================================== */
-const PLAN = { months: 12, budget: 195160000, cap: 220000000, accounts: 316, leads: 4400, mqlRate: 40, mqlToAcc: 18, cac: 618000, ticket: 450000, salesTarget: 1706e6, points: 3390 };
+const PLAN = { months: 12, budget: 170160000, cap: 220000000, accounts: 174, leads: 2910, mqlRate: 40, mqlToAcc: 18, cac: 587000, ticket: 450000, salesTarget: 283e6, points: 3390 };
 const MONTH_LABELS = ['jul', 'ago', 'sept', 'oct', 'nov', 'dic', 'ene', 'feb', 'mar', 'abr', 'may', 'jun'];
+/* Partidas del CAC de adquisición: pauta y producción creativa (informe 9.3) */
+const ACQ = ['google', 'linkedin', 'meta', 'creativa'];
 const PLATFORMS = [['Google Ads', 'google'], ['LinkedIn Ads', 'linkedin'], ['Meta Ads', 'meta']];
-/* Presupuesto anual consolidado (informe 8.1) */
+/* Presupuesto anual consolidado (presentación final, lámina de inversión) */
 const BUDGET = [
-  ['google', 'Google Ads (SEM)', 100e6],
-  ['linkedin', 'LinkedIn Ads (decisores B2B)', 80e6],
-  ['portal', 'Portal B2B integrado', 5e6],
+  ['google', 'Google Ads (SEM)', 65e6],
+  ['linkedin', 'LinkedIn Ads (decisores B2B)', 50e6],
+  ['portal', 'Portal B2B y ciberseguridad', 45e6],
   ['creativa', 'Producción creativa trimestral', 4e6],
   ['meta', 'Meta Ads (HORECA y Panaderías)', 3.6e6],
   ['soporte', 'Soporte y postventa', 2e6],
@@ -4254,20 +4258,20 @@ const PILOT = [['horeca', 8, 12], ['ocs', 6, 10], ['conveniencia', 12, 12], ['pa
 const XMonth = (o) => o;
 const EXEC_MONTHS = [
   XMonth({ n: 1, label: 'Julio 2026', short: 'julio',
-    leads: { google: 122, linkedin: 157, meta: 19 }, mql: { google: 48, linkedin: 63, meta: 8 }, acc: { google: 8, linkedin: 9, meta: 1 }, organic: 52, visits: 11200,
-    spend: { google: 7.9e6, linkedin: 6.4e6, portal: 1.24e6, creativa: 1e6, meta: 3e5, soporte: 166667, academy: 5e5, ses: 5000 },
+    leads: { google: 79, linkedin: 98, meta: 19 }, mql: { google: 31, linkedin: 39, meta: 8 }, acc: { google: 5, linkedin: 6, meta: 1 }, organic: 52, visits: 7900,
+    spend: { google: 5.1e6, linkedin: 4e6, portal: 6.6e6, creativa: 1e6, meta: 3e5, soporte: 166667, academy: 5e5, ses: 5000 },
     nps: { horeca: 47, ocs: 39, conveniencia: 35, panaderia: 40 }, adoption: 4, horecaDigital: 21, otif: 92.6, stockOcs: 6.6,
     avail: { ocs: 94.2, conveniencia: 91.3, panaderia: 93.1 }, cleaning: 77, orderF: 0.86, portalF: 0.62,
     tickets: { horeca: [41, 27, 58], ocs: [58, 28, 52], conveniencia: [66, 31, 44], panaderia: [47, 26, 61] } }),
   XMonth({ n: 2, label: 'Agosto 2026', short: 'agosto',
-    leads: { google: 144, linkedin: 182, meta: 26 }, mql: { google: 58, linkedin: 73, meta: 10 }, acc: { google: 9, linkedin: 11, meta: 2 }, organic: 61, visits: 12100,
-    spend: { google: 8.3e6, linkedin: 6.7e6, portal: 1.6e5, creativa: 0, meta: 3e5, soporte: 166667, academy: 0, ses: 5000 },
+    leads: { google: 94, linkedin: 114, meta: 26 }, mql: { google: 38, linkedin: 46, meta: 10 }, acc: { google: 6, linkedin: 7, meta: 1 }, organic: 61, visits: 8500,
+    spend: { google: 5.4e6, linkedin: 4.2e6, portal: 4.4e6, creativa: 0, meta: 3e5, soporte: 166667, academy: 0, ses: 5000 },
     nps: { horeca: 47, ocs: 40, conveniencia: 36, panaderia: 42 }, adoption: 7, horecaDigital: 23, otif: 93.3, stockOcs: 6.2,
     avail: { ocs: 94.6, conveniencia: 92.2, panaderia: 93.5 }, cleaning: 80, orderF: 0.93, portalF: 0.82,
     tickets: { horeca: [40, 24, 71], ocs: [55, 25, 66], conveniencia: [63, 28, 57], panaderia: [45, 23, 74] } }),
   XMonth({ n: 3, label: 'Septiembre 2026', short: 'septiembre',
-    leads: { google: 160, linkedin: 205, meta: 26 }, mql: { google: 64, linkedin: 82, meta: 10 }, acc: { google: 12, linkedin: 13, meta: 2 }, organic: 68, visits: 12600,
-    spend: { google: 8.7e6, linkedin: 6.9e6, portal: 6.6e5, creativa: 0, meta: 3e5, soporte: 166666, academy: 0, ses: 5000 },
+    leads: { google: 104, linkedin: 128, meta: 26 }, mql: { google: 42, linkedin: 51, meta: 10 }, acc: { google: 8, linkedin: 8, meta: 1 }, organic: 68, visits: 8900,
+    spend: { google: 5.7e6, linkedin: 4.3e6, portal: 4.3e6, creativa: 0, meta: 3e5, soporte: 166666, academy: 0, ses: 5000 },
     nps: { horeca: 48, ocs: 41, conveniencia: 37, panaderia: 43 }, adoption: 11, horecaDigital: 25, otif: 94.0, stockOcs: 5.9,
     avail: { ocs: 95.1, conveniencia: 93.0, panaderia: 94.2 }, cleaning: 82, orderF: 1, portalF: 1,
     tickets: { horeca: [38, 22, 84], ocs: [52, 23, 78], conveniencia: [61, 26, 69], panaderia: [44, 21, 86] } }),
@@ -4314,7 +4318,7 @@ function execTotals(i = state.exec.m) {
     mLeads: sumObj(m.leads), mMql: sumObj(m.mql), mAccs: sumObj(m.acc), mSpend: sumObj(m.spend),
     npsW: npsWeighted(m.nps), techH: tk.reduce((s, t) => s + t[0] * t[1], 0) / tickets, tickets,
     sla: tk.reduce((s, t) => s + t[0] * t[2], 0) / tickets,
-    cac: cum('spend') / accs, runRate: accs * PLAN.ticket * 12, salesCum,
+    cac: ms.reduce((s, x) => s + ACQ.reduce((a, k) => a + (x.spend[k] || 0), 0), 0) / accs, runRate: accs * PLAN.ticket * 12, salesCum,
     cr: (sumObj(m.leads) + m.organic) / m.visits * 100,
   };
 }
@@ -4326,7 +4330,7 @@ function goals(t) {
     { k: 'nps', label: 'NPS ponderado B2B', base: 42, actual: t.npsW, meta: 52, f: (v) => String(Math.round(v)) },
     { k: 'acc', label: 'Cuentas B2B nuevas (acumulado)', base: 0, actual: t.accs, meta: PLAN.accounts, f: intTxt },
     { k: 'leads', label: 'Leads del canal digital (acumulado)', base: 0, actual: t.leads, meta: PLAN.leads, f: intTxt },
-    { k: 'sales', label: 'Ventas anualizadas del canal digital', base: 0, actual: t.runRate, meta: PLAN.salesTarget, f: fmtMill },
+    { k: 'sales', label: 'Ventas del canal digital (acumulado)', base: 0, actual: t.salesCum, meta: PLAN.salesTarget, exp: t.n * (t.n + 1) / (PLAN.months * (PLAN.months + 1)), f: fmtMill },
     { k: 'adop', label: 'Adopción del portal (RM y Valparaíso)', base: 0, actual: m.adoption, meta: 40, f: (v) => pctTxt(v) },
     { k: 'horeca', label: 'Reposiciones digitales HORECA', base: 18, actual: m.horecaDigital, meta: 40, f: (v) => pctTxt(v) },
     { k: 'otif', label: 'OTIF en puntos integrados', base: 92, actual: m.otif, meta: 96, f: (v) => pctTxt(v, 1) },
@@ -4339,7 +4343,7 @@ function goals(t) {
 function goalStatus(g, n) {
   if (g.cost) { const r = g.actual / g.meta; return r <= 1 ? ['ok', 'En meta'] : r <= 1.25 ? ['warn', 'Atención'] : ['danger', 'Fuera de ruta']; }
   if (g.rate) { const r = g.actual / g.meta; return r >= 0.95 ? ['ok', 'En meta'] : r >= 0.8 ? ['warn', 'Atención'] : ['danger', 'Fuera de ruta']; }
-  const prog = (g.actual - g.base) / (g.meta - g.base), exp = n / PLAN.months;
+  const prog = (g.actual - g.base) / (g.meta - g.base), exp = g.exp || n / PLAN.months;
   if (prog >= 1) return ['ok', 'Meta alcanzada'];
   if (prog >= exp * 0.9) return ['ok', 'En ruta'];
   if (prog >= exp * 0.6) return ['warn', 'Atención'];
@@ -4351,7 +4355,7 @@ function goalProgress(g) {
   return Math.max(0, Math.min(1, (g.actual - g.base) / (g.meta - g.base)));
 }
 const GOAL_HINT = {
-  acc: 'Bajo el ritmo de 26 cuentas por mes. Revisar el tramo MQL → cuenta y el plazo de validación de empresas (hasta 5 días hábiles).',
+  acc: 'Bajo el ritmo de 15 cuentas por mes. Revisar el tramo MQL → cuenta y el plazo de validación de empresas (hasta 5 días hábiles).',
   sales: 'Depende de las cuentas nuevas: se corrige junto con la captación.',
   conv: 'Priorizar el contacto de MQL en menos de 24 h y el seguimiento de los registros sin primer pedido.',
   cac: 'El CAC baja a medida que maduran los leads del trimestre. Reasignar pauta hacia las campañas con menor costo por cuenta.',
@@ -4379,25 +4383,25 @@ function execHead(t) {
 
 /* Cuentas acumuladas vs. trayectoria lineal a la meta (una sola escala) */
 function chartAccounts(t) {
-  const W = 640, H = 230, pl = 40, pr = 56, pt = 14, pb = 28, max = 320;
+  const W = 640, H = 230, pl = 40, pr = 56, pt = 14, pb = 28, max = 200;
   const x = (k) => pl + k * (W - pl - pr) / 12;
   const y = (v) => pt + (H - pt - pb) * (1 - v / max);
   let run = 0;
   const pts = [[0, 0], ...EXEC_MONTHS.slice(0, t.i + 1).map((m) => { run += sumObj(m.acc); return [m.n, run, m]; })];
-  const grid = [0, 80, 160, 240, 320].map((v) => `<line class="grid" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  const grid = [0, 50, 100, 150, 200].map((v) => `<line class="grid" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('');
   const months = MONTH_LABELS.map((l, k) => `<text x="${x(k + 1)}" y="${H - 8}" text-anchor="middle" ${k === t.i ? 'class="cur"' : ''}>${l}</text>`).join('');
   const last = pts[pts.length - 1];
   const exp = Math.round(PLAN.accounts * t.n / 12);
-  return `<div class="legend"><span><i class="sw-line"></i>Real acumulado</span><span><i class="sw-dash"></i>Trayectoria a la meta (316)</span></div>
-  <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cuentas nuevas acumuladas: ${last[1]} a ${esc(t.m.short)}, frente a ${exp} esperadas según la trayectoria a la meta de 316.">
+  return `<div class="legend"><span><i class="sw-line"></i>Real acumulado</span><span><i class="sw-dash"></i>Trayectoria a la meta (${PLAN.accounts})</span></div>
+  <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cuentas nuevas acumuladas: ${last[1]} a ${esc(t.m.short)}, frente a ${exp} esperadas según la trayectoria a la meta de ${PLAN.accounts}.">
     ${grid}${months}
     <line class="target" x1="${x(0)}" y1="${y(0)}" x2="${x(12)}" y2="${y(PLAN.accounts)}"/>
-    <text x="${x(12) + 6}" y="${y(PLAN.accounts) + 4}">Meta 316</text>
+    <text x="${x(12) + 6}" y="${y(PLAN.accounts) + 4}">Meta ${PLAN.accounts}</text>
     <polyline class="actual" points="${pts.map(([k, v]) => `${x(k)},${y(v)}`).join(' ')}"/>
     ${pts.slice(1).map(([k, v, m]) => `<g class="hit"><circle class="dot" cx="${x(k)}" cy="${y(v)}" r="5"/><circle cx="${x(k)}" cy="${y(v)}" r="14" fill="transparent"><title>${m.label}: ${v} cuentas acumuladas (${sumObj(m.acc)} en el mes) · esperado ${Math.round(PLAN.accounts * k / 12)}</title></circle></g>`).join('')}
     <text class="lbl" x="${x(last[0]) + 9}" y="${y(last[1]) + 4}">${last[1]}</text>
   </svg>
-  <p class="small muted">A ${esc(t.m.short)} se esperaban ${exp} cuentas para llegar a 316 en 12 meses; van ${last[1]}.</p>`;
+  <p class="small muted">A ${esc(t.m.short)} se esperaban ${exp} cuentas para llegar a ${PLAN.accounts} en 12 meses; van ${last[1]}.</p>`;
 }
 
 /* NPS por segmento: línea base vs. actual, con la meta institucional de 52 */
@@ -4417,7 +4421,7 @@ function npsDotplot(nps) {
 }
 
 function bullet(g, n) {
-  const p = goalProgress(g), tick = g.rate || g.cost ? null : n / 12;
+  const p = goalProgress(g), tick = g.rate || g.cost ? null : g.exp || n / 12;
   return `<div class="bullet" title="Avance ${Math.round(p * 100)}%${tick ? ` · esperado ${Math.round(tick * 100)}%` : ''}"><span style="width:${Math.max(2, p * 100)}%"></span>${tick ? `<i style="left:${tick * 100}%"></i>` : ''}</div>`;
 }
 
@@ -4639,7 +4643,7 @@ function renderExecCampaigns(t) {
         <tbody>${plat.map((r) => `<tr><td><strong>${esc(r.name)}</strong></td><td class="num">${fmtMill(r.spend)}</td><td class="num">${intTxt(r.leads)}</td><td class="num">${intTxt(r.mql)}</td><td class="num">${r.acc}</td><td class="num">${fmt(r.cpl)}</td><td class="num">${fmt(r.cpm)}</td><td class="num">${fmt(r.cpa)}</td></tr>`).join('')}</tbody></table></div>`)}
         <p class="small muted" style="margin-top:10px">Además, ${intTxt(organic)} leads llegaron por búsqueda orgánica y chatbot, sin costo de pauta. El detalle por campaña está en la vista de marketing.</p></section>
       <section class="card"><div class="card-head"><h3>Leads por plataforma</h3><span class="small muted">acumulado</span></div>${barRows(plat.map((r) => [r.name, r.name, r.leads]), Math.max(...plat.map((r) => r.leads)), intTxt)}
-        <p class="small muted" style="margin-top:10px">Proyección del informe: Google 1.800, LinkedIn 2.300 y Meta 300 leads al año (${intTxt(media)} acumulados).</p></section>
+        <p class="small muted" style="margin-top:10px">Proyección del plan: Google 1.170, LinkedIn 1.440 y Meta 300 leads al año (${intTxt(media)} acumulados).</p></section>
       <section class="card"><div class="card-head"><h3>Evolución mensual</h3><span class="small muted">leads por mes</span></div>
         ${colChart(ms.map((m, i) => { const x = execTotals(i); return [m.short || m.label, x.mLeads, x.mMql]; }), intTxt, `Leads y MQL por mes: ${ms.map((m, i) => { const x = execTotals(i); return `${m.label} ${x.mLeads} leads, ${x.mMql} MQL`; }).join('; ')}`,
           '<div class="legend"><span><i class="sw-bar"></i>Leads</span><span><i class="sw-bar in"></i>MQL</span></div>')}
@@ -4705,7 +4709,7 @@ const FAQ_ADMIN = [
   ['Lectura de los indicadores', [
     ['¿Qué significa «En ruta»?', 'El indicador lleva al menos el 90% del avance esperado para el mes del plan, suponiendo una trayectoria lineal desde la línea base hasta la meta a 12 meses. Entre 60% y 90% aparece «Atención», y bajo 60%, «Fuera de ruta».'],
     ['¿De dónde salen las líneas base?', 'Del brief oficial: NPS ponderado 42 (meta 52), OTIF HORECA 92%, respuesta técnica OCS 31 h, quiebres OCS 6,8% mensual y reposición digital HORECA 18%.'],
-    ['¿Cómo se calcula el CAC?', 'Inversión total ejecutada (pauta, portal, producción, soporte, Academy y email) dividida por las cuentas nuevas del canal digital en el mismo período. La meta del plan es $618.000.'],
+    ['¿Cómo se calcula el CAC?', 'Pauta en Google, LinkedIn y Meta más producción creativa, dividida por las cuentas nuevas del canal digital en el mismo período. No incluye portal, ciberseguridad ni soporte, que también sirven a los clientes actuales. La meta del plan es $587.000.'],
     ['¿Por qué el NPS ponderado no es un promedio simple?', 'Cada segmento pesa según su participación en ventas: HORECA 36%, OCS 12%, Conveniencia 9% y Panaderías 6%.'],
   ]],
   ['Reportes', [
